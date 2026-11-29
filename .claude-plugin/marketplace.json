@@ -1,0 +1,14 @@
+{
+  "name": "sports-ticker",
+  "description": "Live sports scores, standings and schedules for Claude.",
+  "owner": {
+    "name": "finkodinko69"
+  },
+  "plugins": [
+    {
+      "name": "sports-ticker",
+      "source": "./",
+      "description": "Live sports scores, standings and schedules from ESPN."
+    }
+  ]
+}
