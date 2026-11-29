@@ -1,6 +1,6 @@
 # Sports Ticker Plugin for Claude Code
 
-Live sports scores, standings, and schedules right in your Claude Code terminal. Powered by ESPN's free public API — no API keys, no signup, no cost.
+Live sports scores, standings, and schedules in Claude chats and Claude Code. Powered by ESPN's free public API: no API keys, no signup, no cost.
 
 ## Supported Leagues
 
@@ -23,16 +23,26 @@ Live sports scores, standings, and schedules right in your Claude Code terminal.
 
 ## Installation
 
-### From GitHub
+### In Claude chats (claude.ai, desktop and mobile apps)
 
-```bash
-claude /install-plugin https://github.com/alecgutman/sports-ticker-plugin
+1. Download [`dist/sports-ticker-skill.zip`](dist/sports-ticker-skill.zip).
+2. In Claude, open **Settings → Capabilities** and make sure code execution is on.
+3. Under code execution network access, allow `site.api.espn.com` (or all domains).
+4. Under **Skills**, choose **Upload skill** and pick the zip.
+
+Then just ask: "What's the Lakers score?"
+
+### In Claude Code
+
+```
+/plugin install sports-ticker --marketplace finkodinko69/sports-ticker-plugin
 ```
 
-### Manual
+On older versions, add the marketplace first:
 
-```bash
-git clone https://github.com/alecgutman/sports-ticker-plugin.git ~/.claude/plugins/sports-ticker
+```
+/plugin marketplace add finkodinko69/sports-ticker-plugin
+/plugin install sports-ticker@sports-ticker
 ```
 
 ## Commands
@@ -50,7 +60,7 @@ Get live and recent scores.
 
 **Output:**
 ```
-NBA Scores — Sat, Mar 1
+NBA Scores, Sat, Mar 1
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   BOS 112  -  NYK 108    FINAL
   LAL  87  -  GSW  92    4Q 3:42
@@ -91,12 +101,12 @@ You can also just ask naturally:
 
 ## How It Works
 
-This plugin uses ESPN's free public API endpoints. No authentication required, no rate limits, no cost. Data is fetched in real-time via `curl` and parsed with `jq`.
+This plugin uses ESPN's free public API endpoints. No authentication required and no cost. Data is fetched in real time by `skills/sports-ticker/scripts/espn.py`, a Python script that uses only the standard library.
 
 ## Requirements
 
-- `curl` (pre-installed on macOS/Linux)
-- `jq` (install via `brew install jq` on macOS)
+- Python 3
+- Network access to `site.api.espn.com`
 
 ## License
 

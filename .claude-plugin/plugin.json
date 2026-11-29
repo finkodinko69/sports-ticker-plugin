@@ -1,0 +1,8 @@
+{
+  "name": "sports-ticker",
+  "version": "0.2.0",
+  "description": "Live sports scores, standings and schedules from ESPN's free public API. NFL, NBA, MLB, NHL, soccer, F1 and college sports. No API key.",
+  "author": { "name": "Alec Gutman" },
+  "license": "MIT",
+  "keywords": ["sports", "scores", "nba", "nfl", "mlb", "nhl", "soccer", "f1", "espn"]
+}
